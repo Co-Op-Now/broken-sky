@@ -1,0 +1,18 @@
+name: Manual account rules review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            server/accounts
+            game/Content/BrokenSky/Data
+      - name: Check names and data without a database
+        working-directory: server/accounts
+        run: python3 -m unittest tests.test_names
